@@ -1,0 +1,28 @@
+services:
+  stt:
+    build:
+      context: .
+      args:
+        # Use https://download.pytorch.org/whl/cu124 if you have an NVIDIA GPU
+        PYTORCH_INDEX_URL: https://download.pytorch.org/whl/cpu
+    container_name: speech-to-text
+    ports:
+      - "8000:8000"
+    environment:
+      # Default ASR model: qwen3-asr-1.7b | qwen3-asr-0.6b | tiny | base | small | medium | large-v3 | turbo
+      - DEFAULT_MODEL=qwen3-asr-1.7b
+      - DEVICE=cpu
+      # auto = int8 on CPU (fast + lower RAM), bfloat16 on CUDA GPU. Also supports float32.
+      - QWEN_DTYPE=auto
+      - COMPUTE_TYPE=int8
+      # Cosine-distance threshold for auto speaker detection.
+      # Lower = more speakers, higher = fewer speakers.
+      - DIARIZATION_THRESHOLD=0.5
+    volumes:
+      - models:/models   # downloaded models are cached here
+      - data:/data       # uploads + results
+    restart: unless-stopped
+
+volumes:
+  models:
+  data:

@@ -1,0 +1,10 @@
+fastapi>=0.115.6
+uvicorn[standard]>=0.32.1
+python-multipart>=0.0.20
+qwen-asr==0.0.6
+faster-whisper==1.1.0
+speechbrain==1.0.3
+opencc-python-reimplemented==0.1.7
+scikit-learn==1.5.2
+soundfile==0.12.1
+numpy<2

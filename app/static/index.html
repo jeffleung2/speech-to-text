@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speech-to-Text · Speaker Timeline</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🎙️ Speech-to-Text <span>with speaker identification</span></h1>
+  </header>
+
+  <main>
+    <section class="card" id="upload-card">
+      <label id="dropzone" for="file">
+        <input type="file" id="file" accept="audio/*,video/*" hidden />
+        <div class="dz-icon">⬆</div>
+        <div id="dz-text">Drop an audio / video file here, or <u>browse</u></div>
+      </label>
+
+      <div class="options">
+        <label>Model
+          <select id="model"></select>
+        </label>
+        <label>Language
+          <select id="language">
+            <option value="">Auto-detect</option>
+            <option value="yue">Cantonese / HK Mixed (廣東話 + Eng)</option>
+            <option value="en">English</option>
+            <option value="zh">Mandarin / Chinese</option>
+            <option value="ja">Japanese</option>
+            <option value="ko">Korean</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+          </select>
+        </label>
+        <label>Chinese script
+          <select id="script">
+            <option value="hk" selected>Traditional (HK 繁體)</option>
+            <option value="s">Simplified (簡體)</option>
+            <option value="">Original</option>
+          </select>
+        </label>
+        <label>Speakers
+          <input type="number" id="speakers" min="1" max="20" placeholder="Auto" />
+        </label>
+        <button id="start" disabled>Transcribe</button>
+      </div>
+
+      <div id="progress" hidden>
+        <div class="bar"><div id="bar-fill"></div></div>
+        <div id="status-text"></div>
+      </div>
+    </section>
+
+    <section class="card" id="result-card" hidden>
+      <div class="result-head">
+        <h2 id="result-title"></h2>
+        <div class="exports">
+          <button data-fmt="txt">TXT</button>
+          <button data-fmt="srt">SRT</button>
+          <button data-fmt="json">JSON</button>
+        </div>
+      </div>
+      <div id="player"></div>
+      <div id="speakers-legend"></div>
+      <div id="timeline"></div>
+    </section>
+
+    <section class="card" id="history-card">
+      <h2>History</h2>
+      <ul id="history"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
